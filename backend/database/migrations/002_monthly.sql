@@ -1,0 +1,1 @@
+ALTER TABLE plans ADD COLUMN month_day TINYINT NULL CHECK (month_day BETWEEN 1 AND 31);

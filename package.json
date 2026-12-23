@@ -1,0 +1,43 @@
+{
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "lucide-react": "^1.94.0",
+    "mysql2": "^3.27.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "web": "vite frontend",
+    "build": "vite build frontend",
+    "test": "node --test --test-concurrency=1 backend/tests/*.test.js",
+    "setup": "node backend/database/setup.js",
+    "seed": "node backend/database/seeds/load.js",
+    "recover": "node backend/database/recover.js",
+    "bootstrap": "node backend/database/bootstrap.js",
+    "home": "node backend/src/server.js --home",
+    "admin:init": "node backend/database/admin-init.js",
+    "demo": "node backend/database/seeds/load.js --demo",
+    "test:browser": "node backend/tests/browser.js"
+  },
+  "name": "en-casa-family-tasks",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "express-mysql-session": {
+      "mysql2": "$mysql2"
+    }
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4"
+  }
+}
